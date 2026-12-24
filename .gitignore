@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.mp4
+*.mov
+*.wav
+*.png
+*.jpg
+transcript.json
+.env*
