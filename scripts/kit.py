@@ -18,10 +18,14 @@ def load(cap,transcript='tb/transcript.json'):
         assert m in 'SLPX' and l[1:2]==' ',f'bad caption line: {l!r}'
         for li,line in enumerate(l[2:].split('/')):
             for w in line.split():
-                if i>=len(W): raise SystemExit(f'captions have more words than the voice, from: {l!r}')
-                ws.append((w,li,W[i]['start'],wt(W[i])));i+=1
+                x=W[min(i,len(W)-1)];ws.append((w,li,x['start'],wt(x)));i+=1
         GR.append((m,ws))
-    if i!=len(W): raise SystemExit(f'{len(W)-i} spoken words have no caption, from {W[i]["start"]:.2f}s: '+' '.join(wt(x) for x in W[i:i+12]))
+    if i!=len(W):
+        import difflib
+        C=[n_(w) for _,ws in GR for w,*_ in ws];V=[n_(wt(x)) for x in W];print(f'{i} caption words, {len(W)} spoken words. Differences:')
+        for o,a,b,c,d in difflib.SequenceMatcher(None,C,V,autojunk=False).get_opcodes():
+            if o!='equal': print(f'  {W[min(c,len(W)-1)]["start"]:.2f}s: caption {C[a:b]} | voice {V[c:d]}')
+        raise SystemExit('Fix CAP so there is one caption word per spoken word.')
     for m,ws in GR:
         for w,_,s,o in ws:
             if w!='_' and n_(w)!=n_(o): print(f'  check {s:.2f}s: heard "{o}", caption says "{w}"')

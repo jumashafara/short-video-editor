@@ -11,7 +11,7 @@ S software development,
 S *jobs, etc.
 S Come *join me,
 S ask a *question,
-S or *listen§in to
+S or *listen in to
 S views from different
 X professionals
 S that will be
@@ -34,7 +34,7 @@ B.append('<div class="lv" id="lv"><i id="lvd"></i>LIVE</div>');e=at('talking')-.
 tb.append('tl.set("#lv",{opacity:1},0);tl.fromTo("#lv",{scale:1.25},{scale:1,duration:.3,ease:"back.out(2)"},0);');cue('pop',.02)
 blink('lvd',.3,5);off(tb,'#lv',e)
 t=at('tonight');v=at('every')
-B.append('<div class="big" id="tn" style="top:330px;font-size:230px">Tonight.</div><div class="big o" id="ev" style="top:420px;font-size:145px">+ every night</div>')
+B.append('<div class="big" id="tn" style="transform-origin:50% 0;top:330px;font-size:230px">Tonight.</div><div class="big o" id="ev" style="top:420px;font-size:145px">+ every night</div>')
 pop("#tn",.35,e,.7);cue("thud",.4)
 tb.append(f'tl.to("#tn",{{y:-20,scale:.48,duration:.22,ease:"power3.inOut"}},{v-.2:.3f});');pop('#ev',v-.02,e,1.35,'power3.in',.14);cue('boom',v+.1)
 e=at('come')-.1;B.append('<div class="ch">'+''.join(f'<span id="t{k}">{x}</span>' for k,x in enumerate(('AI','Data science','Software','Jobs')))+'</div>')

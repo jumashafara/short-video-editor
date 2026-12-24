@@ -11,6 +11,13 @@ e=run('ffmpeg','-nostdin','-hide_banner','-i',f,'-af','ebur128=peak=true','-f','
 I=float(re.findall(r'^ +I: +(-?[\d.]+)',e,re.M)[-1]);pk=float(re.findall(r'Peak: +(-?[\d.]+)',e)[-1])
 ok('loudness near -16',-17.5<I<-14.5,f'{I} LUFS');ok('no clipping',pk<=-1,f'{pk} dB')
 ok('decodes cleanly',not run('ffmpeg','-nostdin','-v','error','-i',f,'-f','null','-').stderr.strip())
+def colour(f,vf=''):
+    t=run('ffmpeg','-nostdin','-v','error','-i',f,'-vf',vf+'fps=1,signalstats,metadata=print:key=lavfi.signalstats.SATAVG:file=-','-an','-f','null','-').stdout
+    v=[float(x) for x in re.findall(r'SATAVG=([\d.]+)',t)];return sum(v)/max(1,len(v))
+from framing import plan
+P=plan();C=P.get('crop');y=int(P.get('top') or 0)
+raw=colour(f"r{P['clips'][0]['src']}.mp4",f'crop={C[0]}:{C[1]}:{C[2]}:{C[3]},' if C else '');fin=colour('seg/base.mov',f'crop=1080:{1920-y}:0:{y},')
+ok('colours kept',.6*raw<=fin<=1.6*raw,f'colour strength {fin:.1f}, original {raw:.1f}')
 Z={'top 200':'1080:200:0:0','bottom 370':'1080:370:0:1550','right buttons':'150:750:930:800'}
 def zone(a):
     n,z=a;t=run('ffmpeg','-nostdin','-v','error','-i',n+'.mov','-vf',f'fps=5,format=yuva444p,alphaextract,crop={Z[z]},signalstats,metadata=print:key=lavfi.signalstats.YMAX:file=-','-f','null','-').stdout
