@@ -8,7 +8,7 @@ cutout is kept; everything inside body is always kept."""
 import json,os,subprocess,sys
 from framing import plan
 a=sys.argv[1:];ff=lambda *x:subprocess.run(['ffmpeg','-nostdin','-v','error','-y',*x],check=True)
-if len(a)<4: raise SystemExit(__doc__)
+if len(a)<3: raise SystemExit(__doc__)
 if a[0]=='frame':
     c=plan().get('crop');s=f'e{a[1]}.mp4' if os.path.exists(f'e{a[1]}.mp4') else f'r{a[1]}.mp4'
     ff('-ss',a[2],'-i',s,'-vf',(f'crop={c[0]}:{c[1]}:{c[2]}:{c[3]},' if c else '')+'setsar=1','-frames:v','1','-update','1',a[3])
