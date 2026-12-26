@@ -4,7 +4,7 @@
 a=at('trust');z=at('slow');e=at('this',6)-.1
 B.append('<div class="big" id="ta" style="top:330px;font-size:235px">Trust AI.<s id="tas" class="strike"></s></div><div class="big o" id="sd" style="top:405px;font-size:185px">Slow down.</div>')
 pop('#ta',a-.05,e,.7);cue('thud',a)
-tb.append(f'tl.set("#tas",{{scaleX:0}},0);tl.to("#tas",{{scaleX:1,duration:.2,ease:"power2.out"}},{z-.42:.3f});tl.to("#ta",{{y:-120,scale:.5,color:"rgba(23,23,28,.55)",duration:.24,ease:"power3.inOut"}},{z-.18:.3f});');cue('sweep',z-.42)
+tb.append(f'tl.set("#tas",{{scaleX:0}},0);tl.to("#tas",{{scaleX:1,duration:.2,ease:"power2.out"}},{z-.42:.3f});tl.to("#ta",{{y:-120,scale:.5,color:"rgba(10,11,14,.55)",duration:.24,ease:"power3.inOut"}},{z-.18:.3f});');cue('sweep',z-.42)
 pop('#sd',z,e,1.4,'power3.in',.14);cue('boom',z+.1)
 # 2 new worry
 a=at('how',9.8);e=at('are',16.6)-.1
@@ -32,7 +32,7 @@ B.append('<div class="tm" id="t1"><p id="t1a"><u>goal:</u> do something good</p>
 for k,t in (('a',at('good',43.9)),('b',at('lying')),('c',at('blackmailing'))): tb.append(f'tl.fromTo("#t1{k}",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:.35,ease:"none"}},{t-.05:.3f});');cue('tick',t);cue('tick',t+.15)
 a=e+.02;e=at('but',51.9)-.08
 B.append('<div class="gr" id="gd"><h4>blackmail in <em>96 of 100</em> tests</h4><div>'+''.join(f'<i class="{"d" if k<96 else ""}"></i>' for k in range(100))+'</div></div>')
-fade('#gd',a,e,20,.15);tb.append(f'tl.to("#gd .d",{{backgroundColor:"#e2510b",duration:.08,stagger:.008}},{a+.12:.3f});');cue('sweep',a+.1);src('gd','Anthropic simulation, 2025: Claude Opus 4',a,e,600)
+fade('#gd',a,e,20,.15);tb.append(f'tl.to("#gd .d",{{backgroundColor:"#0a0b0e",duration:.08,stagger:.008}},{a+.12:.3f});');cue('sweep',a+.1);src('gd','Anthropic simulation, 2025: Claude Opus 4',a,e,600)
 a=at('bank');b=at('government');e=at('what',57)-.08
 B.append('<div class="ac"><div id="a1">Bank<em id="a1e">Access granted</em></div><div id="a2">Government data<em id="a2e">Access granted</em></div></div>')
 for k,t in (('a1',a),('a2',b)): pop('#'+k,t-.08,e);tb.append(f'tl.set("#{k}e",{{opacity:0}},0);');pop(f'#{k}e',t+.28,None,.4);cue('pop',t-.05);cue('tick',t+.3)

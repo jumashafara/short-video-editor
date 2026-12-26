@@ -40,8 +40,8 @@ tb.append(f'tl.to("#tn",{{y:-20,scale:.48,duration:.22,ease:"power3.inOut"}},{v-
 e=at('come')-.1;B.append('<div class="ch">'+''.join(f'<span id="t{k}">{x}</span>' for k,x in enumerate(('AI','Data science','Software','Jobs')))+'</div>')
 T=[at('ai'),at('data'),at('software'),at('jobs')]
 for k,t in enumerate(T):
-    pop(f'#t{k}',t-.05,e);cue('pop',t-.05);tb.append(f'tl.set("#t{k}",{{backgroundColor:"#e2510b",color:"#fff"}},{t-.05:.3f});')
-    if k<3: tb.append(f'tl.to("#t{k}",{{backgroundColor:"#fff",color:"#17171c",duration:.15}},{T[k+1]-.05:.3f});')
+    pop(f'#t{k}',t-.05,e);cue('pop',t-.05);tb.append(f'tl.set("#t{k}",{{backgroundColor:"#0a0b0e",color:"#b3a87f"}},{t-.05:.3f});')
+    if k<3: tb.append(f'tl.to("#t{k}",{{backgroundColor:"#ecefe8",color:"#0a0b0e",duration:.15}},{T[k+1]-.05:.3f});')
 a=at('ask');e=at('or')-.02+.6
 B.append('<div class="bb" id="b1">How do I get into tech?</div><div class="bb r" id="b2">Ask me live</div>')
 pop('#b1',a,e);cue('pop',a);pop('#b2',a+.6,e);cue('tick',a+.6)

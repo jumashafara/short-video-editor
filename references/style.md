@@ -1,12 +1,16 @@
-# The approved style
+# The classic style, and rules for every video
+
+This is the default look for videos; thumbnails are comic (`thumbnail.md`). The rules on pacing, sound, people, structure and safe areas also apply to comic videos.
 
 Each rule came from a real decision on a real video. If the person asks for something different, their words win.
 
 ## Look
 - **Minimal and close to the original.** "Cool subtitles and a few icons, not too much." Gaming may be more creative.
 - **Fonts:** DM Sans for captions and labels, DM Serif Text for key words and giant words, DM Mono for code. Files are bundled. DM Serif Text has one weight: get emphasis from size, colour or italic.
-- **Colours:** ink #17171c, orange #e2510b (key words, the point being made), green #12a150 (done, proven), white cards on the natural wall.
-- **Captions:** words start dim and light up as they are spoken.
+- **Colours:** khaki #b3a87f, black #0a0b0e, wall white #ecefe8, with dark khaki #6b6349 for small labels on white. They come from the person's two caps on a wall. The item being talked about turns black with khaki words; the rest are wall white. The earlier orange #e2510b is only for when they ask.
+- **Khaki words only on black.** The room's wall is nearly khaki, so khaki text on it disappears. Giant words on the wall are black; the key one is italic.
+- Things with a real colour (a LIVE badge, a flag) keep it.
+- **Captions:** wall-white words on a small black strip, key words khaki serif. Words start dim and light up as they are spoken.
 - **No color grading.** It was tried and dropped. Keep the footage's own colours unless asked.
 
 ## Where things go (1080x1920)
@@ -15,7 +19,7 @@ TikTok covers parts of the screen, and a posted video had its subtitles blocked.
 - the bottom 370 px (below y 1550)
 - the right 150 px between y 800 and 1550
 
-Captions sit at y 218, graphics at y 222-740, the pill caption at y 606, names at y 1440. A graphic must not touch the pill or cover the face. The limits are careful estimates, not official TikTok numbers. `check.py` tests them.
+Captions sit at y 206-313, graphics below them at y 346-740 (cards that replace the caption may start at 222), the pill caption at y 606, names at y 1440. A graphic must not touch the pill or cover the face. The limits are careful estimates, not official TikTok numbers. `check.py` tests them.
 
 ## Pacing
 Trim pauses to about 0.2 s, cut "uh"s and repeated words, and speed the whole video up by 5%. Never more than 5%: they want it tighter but natural. If it still drags, cut words instead.

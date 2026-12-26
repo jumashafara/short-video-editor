@@ -1,6 +1,6 @@
 ---
 name: short-video-editor
-description: Edit vertical short videos (TikTok, Reels, Shorts) from raw talking-head clips, screen or gaming recordings, and TikTok live recordings in Juma's approved style - storyboard first, then trimmed cuts, word-by-word captions, animated graphics behind the voice, quiet sound effects, final checks, a peach thumbnail, title and caption. Use this whenever someone wants raw footage turned into a finished short, says "make the final cut", "storyboard it", "make a thumbnail", "write the title", asks for viral clips from a live or podcast, asks to trim pauses or "uh"s, or asks for subtitles on a short video, even if they don't name this skill.
+description: Edit vertical short videos (TikTok, Reels, Shorts) from raw talking-head clips, screen or gaming recordings, and TikTok live recordings in Juma's approved style (natural room, big serif words, khaki and black captions, comic thumbnails) - storyboard first, then trimmed cuts, word-by-word captions, animated graphics, quiet sound effects, final checks, a thumbnail, title and caption. Use this whenever someone wants raw footage turned into a finished short, says "make the final cut", "storyboard it", "make a thumbnail", "write the title", asks for viral clips from a live or podcast, asks to trim pauses or "uh"s, or asks for subtitles on a short video, even if they don't name this skill.
 ---
 
 # Short video editor
@@ -14,6 +14,10 @@ Turns raw clips into a finished 1080x1920 short, plus a thumbnail, title and cap
 **Storyboard first, then stop and wait for approval. Only then make the final cut.** The person asked for this on every video. Rendering an unapproved idea wastes their time, and changes are cheap on a storyboard. A thumbnail comes after the final cut, when they ask.
 
 Never change or move the raw files. The build folder only links to them.
+
+## Two styles
+
+**The default is classic videos with comic thumbnails**, chosen on 26 December 2026 "for now". Classic: the real room, big black serif words, captions on a small black strip with khaki key words. It is what `kit.py` and `style.css` make, and `references/style.md` describes it. Small comic touches are welcome inside it: one drawing that tells the point, and speech bubbles when two people talk. The full comic video (dots, slanted line, bubbles for every caption) stays available when they ask for it: `references/comic.md`. Steps, pacing, safe areas, sound and checks are the same for both.
 
 ## Folders
 
@@ -66,15 +70,16 @@ Say plainly what you could not check. You cannot hear the video: name the joins 
 | `.tm` | a small terminal or code |
 | `.gr` `.gv` `count()` | dots out of 100, a line graph, a number counting up |
 | `.bb` | chat bubbles, question and answer |
-| `.lv` `.ug` `.dt` `.fo` | LIVE badge, dark label, info card, follow button |
+| `.lv` `.ug` `.dt` `.fo` | LIVE badge, dark label, info card, follow button (all in khaki, black and wall white; LIVE stays red) |
 | `name()` | the speaker's name |
 
 One idea on screen at a time. Some moments should have only the words, so the video can breathe.
 
 ## Read when needed
 
-- `references/style.md`: the approved look, sizes, sound, pacing, eye fix, gaming look. Read it before the first storyboard.
+- `references/comic.md`: the full comic video, its steps and pitfalls. Read it only when they ask for a comic video.
+- `references/style.md`: the classic look, sizes, sound, pacing, eye fix, gaming look. Read it before the first storyboard.
 - `references/thumbnail.md`: thumbnail, title and caption.
 - `references/live-clips.md`: finding and cutting clips from a TikTok live or podcast, guests, lip sync.
 - `references/troubleshooting.md`: read it when something fails or looks wrong.
-- `examples/live-announcement/`: a complete small video. `examples/ai-security-scenes.py`: many more graphics.
+- `examples/live-announcement-comic/`: a complete small video in the comic style. `examples/live-announcement/`: the same video in the default classic style, the one to copy from. `examples/ai-security-scenes.py`: many more graphics.

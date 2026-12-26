@@ -2,7 +2,7 @@
 
 Caption lines: "<mode> words". Every spoken word needs a token, in order, so timing stays locked to the voice.
   modes  S = one line at the top   L = two big lines (use / to break)   P = pill under a graphic   X = no caption
-  *word  orange serif key word     _ = skip this spoken word            § = a space inside one token
+  *word  khaki serif key word      _ = skip this spoken word            § = a space inside one token
 Layers: B is behind (graphics), F is in front (captions, names). tb and tf are their timelines.
 Times come from the voice: at('word', after=seconds) is the moment that word is said."""
 import html,json,os,re,shutil
@@ -44,11 +44,11 @@ def pop(sel,a,b=None,s=.6,e='back.out(1.8)',d=.34):
     if b: off(tb,sel,b)
 def blink(k,a,n): tb.append(f'tl.fromTo("#{k}",{{opacity:1}},{{opacity:.15,duration:.35,yoyo:true,repeat:{n},ease:"sine.inOut",immediateRender:false}},{a:.3f});')
 def count(k,to,a,dur,fr=0,dec=0): tb.append(f'(()=>{{const o={{v:{fr}}},e=document.getElementById("{k}");tl.to(o,{{v:{to},duration:{dur},ease:"power2.out",onUpdate:()=>{{e.textContent=o.v.toFixed({dec})}}}},{a:.3f})}})();')
-def big(k,text,a,b=None,y=330,size=230,orange=False,slam=False):
-    """One giant serif word or line. slam = drops in hard, for the biggest moments."""
-    B.append(f'<div class="big{" o" if orange else ""}" id="{k}" style="top:{y}px;font-size:{size}px">{text}</div>')
+def big(k,text,a,b=None,y=330,size=230,key=False,slam=False):
+    """One giant serif word or line. key = italic. slam = drops in hard, for the biggest moments."""
+    B.append(f'<div class="big{" o" if key else ""}" id="{k}" style="top:{y}px;font-size:{size}px">{text}</div>')
     pop('#'+k,a,b,*((1.4,'power3.in',.14) if slam else (.7,)));cue('boom' if slam else 'thud',a+(.1 if slam else 0))
-def src(k,t,a,b,y=655): B.append(f'<div class="src" id="s{k}" style="top:{y}px"><span>{t}</span></div>');fade(f'#s{k}',a,b,10)
+def src(k,t,a,b,y=675): B.append(f'<div class="src" id="s{k}" style="top:{y}px"><span>{t}</span></div>');fade(f'#s{k}',a,b,10)
 def rank(n,title,a,t2,b):
     k=f'r{n}';B.append(f'<div class="rk" id="{k}"><b>{n}</b><h3 id="{k}h">{title}</h3></div>');pop('#'+k,a,b,.7);cue('thud',a)
     tb.append(f'tl.set("#{k}h",{{opacity:0}},0);');fade(f'#{k}h',t2-.08,None,26);cue('pop',t2-.05)

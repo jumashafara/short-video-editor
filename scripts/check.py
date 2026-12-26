@@ -1,5 +1,5 @@
 """Check a finished video. Usage: python3 check.py [cut.mp4]   Also writes sheet.png; look at it."""
-import difflib,json,re,subprocess,sys
+import difflib,json,os,re,subprocess,sys
 from concurrent.futures import ThreadPoolExecutor
 f=sys.argv[1] if len(sys.argv)>1 else 'cut.mp4';bad=[]
 def ok(name,good,info=''): print('PASS' if good else 'FAIL',name,info);good or bad.append(name)
@@ -16,7 +16,7 @@ def colour(f,vf=''):
     v=[float(x) for x in re.findall(r'SATAVG=([\d.]+)',t)];return sum(v)/max(1,len(v))
 from framing import plan
 P=plan();C=P.get('crop');y=int(P.get('top') or 0)
-raw=colour(f"r{P['clips'][0]['src']}.mp4",f'crop={C[0]}:{C[1]}:{C[2]}:{C[3]},' if C else '');fin=colour('seg/base.mov',f'crop=1080:{1920-y}:0:{y},')
+raw=colour(f"r{P['clips'][0]['src']}.mp4",f'crop={C[0]}:{C[1]}:{C[2]}:{C[3]},' if C else '');fin=colour('seg/plain.mov' if os.path.exists('seg/plain.mov') else 'seg/base.mov',f'crop=1080:{1920-y}:0:{y},')
 ok('colours kept',.6*raw<=fin<=1.6*raw,f'colour strength {fin:.1f}, original {raw:.1f}')
 Z={'top 200':'1080:200:0:0','bottom 370':'1080:370:0:1550','right buttons':'150:750:930:800'}
 def zone(a):
