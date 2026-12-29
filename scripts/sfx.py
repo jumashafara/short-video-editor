@@ -30,7 +30,7 @@ def thud(d=.32,f=92):
     for i,v in enumerate(c): o[i]+=.9*v*math.exp(-i/R*120)
     return o
 S={'thud':(thud(),.20,None,.05),'pop':(load('pop.mp3'),.15,None,.05),'tick':(load('click-soft.mp3'),.24,None,.05),
-   'chime':(load('chime.mp3'),.10,1.6,.6),'sweep':(load('whoosh-short.mp3'),.10,None,.05),'whoosh':(load('whoosh-short.mp3'),.12,None,.05),'count':(load('click-soft.mp3'),.09,None,.05),'boom':(load('impact-bass-1.mp3'),.24,1.2,.5)}
+   'chime':(load('chime.mp3'),.10,1.6,.6),'sweep':(load('whoosh-short.mp3'),.10,None,.05),'whoosh':(load('whoosh-short.mp3'),.12,None,.05),'count':(load('click-soft.mp3'),.09,None,.05),'boom':(thud(),.26,None,.05)}
 n=0
 for k,(s,p,cut,fd) in S.items():
     for t in C.get(k,[]): put(s,t,p,cut,fd);n+=1

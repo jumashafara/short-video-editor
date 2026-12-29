@@ -27,11 +27,13 @@ def one(k):
     s=''.join(f'[0:a]atrim=start={a:.5f}:end={b:.5f},asetpts=PTS-STARTPTS,afade=t=in:d=0.006,afade=t=out:st={b-a-.006:.5f}:d=0.006[a{i}];' for i,(a,b) in enumerate(K))
     j=''.join(f'[v{i}][a{i}]' for i in range(n))+f'concat=n={n}:v=1:a=1[cv][ca];'
     j+=f'[cv]setpts=PTS/{SP},fps=60,tpad=stop_mode=clone:stop_duration=6[w0];'+chain(p,'w0','v')
-    j+=f'[ca]atempo={SP},aresample=48000,volume={g:.2f}dB,alimiter=limit=.8:level=0,apad,atrim=end={m["n"]/60:.6f}[a]'
+    j+=f'[ca]atempo={SP},aresample=48000,aformat=sample_fmts=s16:channel_layouts=stereo,volume={g:.2f}dB,alimiter=limit=.8:level=0,apad,atrim=end={m["n"]/60:.6f}[a]'
     r=subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',f,'-filter_complex',v+s+j,'-map','[v]','-map','[a]','-frames:v',str(m['n']),'-c:v','libx264','-preset','fast','-crf','12','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','pcm_s16le','-ar','48000',f'seg/c_{k}.mov'],capture_output=True,text=True)
     if r.returncode: raise SystemExit(f'{k}: {r.stderr[-800:]}')
 with ThreadPoolExecutor(3) as x: list(x.map(one,M['order']))
 open('seg/list.txt','w').write(''.join(f"file 'c_{k}.mov'\n" for k in M['order']))
 subprocess.run('ffmpeg -nostdin -v error -y -f concat -i seg/list.txt -c copy seg/base.mov'.split(),check=True)
 n=int(subprocess.run('ffprobe -v error -select_streams v -count_packets -show_entries stream=nb_read_packets -of csv=p=0 seg/base.mov'.split(),capture_output=True,text=True).stdout.strip().strip(','))
+ad=float(subprocess.run('ffprobe -v error -select_streams a -show_entries stream=duration -of csv=p=0 seg/base.mov'.split(),capture_output=True,text=True).stdout.strip().strip(','))
+if abs(ad-at/60)>.05: raise SystemExit(f'LIP SYNC: sound is {ad:.2f}s but picture is {at/60:.2f}s')
 print('seg/base.mov',n,'frames','OK' if n==at else f'EXPECTED {at}')

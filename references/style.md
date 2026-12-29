@@ -25,7 +25,7 @@ Captions sit at y 206-313, graphics below them at y 346-740 (cards that replace 
 Trim pauses to about 0.2 s, cut "uh"s and repeated words, and speed the whole video up by 5%. Never more than 5%: they want it tighter but natural. If it still drags, cut words instead.
 
 ## Sound
-Voice at -16 LUFS. Quiet effects on things that visibly happen. No music. One bigger sound for the biggest moment.
+Voice at -16 LUFS. Quiet effects on things that visibly happen. No music. About 5 effects a minute, only on key moments: more was called too many. No long, heavy bass; the biggest moment gets a short, slightly louder thud. Keep the voice rolling while graphics pop up, and keep bursts of graphics fast: they catch the eye, nobody reads them all.
 
 ## Structure that worked
 1. Cold open: the best line in the video. No greeting.

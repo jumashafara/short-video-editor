@@ -49,6 +49,7 @@ python3 video.py                      # captions and graphics
 bash prev.sh pv.png 0.5,3,7,12        # stills: check every scene at its busiest moment
 bash render.sh                        # cut.mp4
 python3 check.py                      # then look at sheet.png
+python3 sync.py cut.mp4               # lip sync: every line must say PASS before you deliver
 ```
 Time every graphic from the voice with `at('word')`, never from guessed seconds, so it still fits after a cut changes. Run long jobs in the background. Copy to `finished/` only when the checks pass and you have looked at the frames.
 
