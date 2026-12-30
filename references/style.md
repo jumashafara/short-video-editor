@@ -5,7 +5,7 @@ This is the default look for videos; thumbnails are comic (`thumbnail.md`). The 
 Each rule came from a real decision on a real video. If the person asks for something different, their words win.
 
 ## Look
-- **Minimal and close to the original.** "Cool subtitles and a few icons, not too much." Gaming may be more creative.
+- **Minimal and close to the original.** "Cool subtitles and a few icons, not too much." Gaming screen recordings may be more creative.
 - **Fonts:** DM Sans for captions and labels, DM Serif Text for key words and giant words, DM Mono for code. Files are bundled. DM Serif Text has one weight: get emphasis from size, colour or italic.
 - **Colours:** khaki #b3a87f, black #0a0b0e, wall white #ecefe8, with dark khaki #6b6349 for small labels on white. They come from the person's two caps on a wall. The item being talked about turns black with khaki words; the rest are wall white. The earlier orange #e2510b is only for when they ask.
 - **Khaki words only on black.** The room's wall is nearly khaki, so khaki text on it disappears. Giant words on the wall are black; the key one is italic.
@@ -45,7 +45,17 @@ Voice at -16 LUFS. Quiet effects on things that visibly happen. No music. About 
 For eye whites that look orange or red on camera. It is a touch-up only. The person chose the soft strength; strong looked grey. `BX BY BW BH` set the band where the eyes are (default 60 600 960 400), and it must not reach the mouth. With black bars and a lower head, `BY=780` worked. It assumes a face about as large as in a close selfie shot. Look at the result at full size, including blinks. Skip it if the eyes look fine.
 
 ## Gaming look
-Lime #cbff1a, white and near-black #12121c. Lift the real items (cards, players) off the screen recording and animate them, one at a time. Soft sounds that match the items. Thumbnail: lime background, two-word headline, cutout looking at the camera, items fanned behind.
+For the person's gaming channel. Lime #cbff1a, white and near-black #12121c, in place of khaki, wall white and black.
+
+- **Talking to the camera: keep it as simple as the main channel.** Real room, caption pill, big serif words, only the colours change. A themed version (night room, moon, cowboy hat) was made and rejected: "keep it simple like the others but with these colors".
+- **Never blur, darken or change their room or screen without asking.** A blurred monitor was sent back: "why are you blurring parts of my video?" If something on screen looks private, point it out and let them decide.
+- **Screen recordings of a game** can be more creative: lift the real items (cards, players) off the recording and animate them, one at a time, with soft sounds that match the items.
+- **Thumbnail:** the same comic format as the main channel (`thumbnail.md`), on lime dots with a white bubble, and one small drawing about the game. A LIVE tag stays red. This replaced the earlier plain lime background with items fanned behind.
+
+To switch the colours, run this once inside the build folder, right after `new.sh`. It changes only that build's copies:
+```
+perl -pi -e 's/#b3a87f/#cbff1a/g;s/0xb3a87f/0xcbff1a/g;s/#0a0b0e/#12121c/g;s/#ecefe8/#ffffff/g;s/#6b6349/#12121c/g' style.css thumb.py
+```
 
 ## "Tech or Trash?" series
 The story first, then "is this tech or trash?", the speaker's own verdict with a reason, then viewers vote in the comments. Label it with the episode number. Give a verdict only when the speaker gives one, and never show it on the thumbnail.

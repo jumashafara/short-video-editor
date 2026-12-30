@@ -1,7 +1,7 @@
 # Thumbnail, title and caption
 
 ## Thumbnail
-Every video gets a comic thumbnail, also when the video itself is classic: khaki dots, the title in a big speech bubble (line 1 in DM Sans capitals, line 2 in DM Serif Text italic), the person cut out below, and one small drawing that tells the point. No star, bar or label. The earlier peach look is `thumb.py peach`, only when asked.
+Every video gets a comic thumbnail, also when the video itself is classic: khaki dots, the title in a big speech bubble (line 1 in DM Sans capitals, line 2 in DM Serif Text italic), the person cut out below, and one small drawing that tells the point. No star, bar or label. Gaming videos use the same format in lime (`style.md`, gaming look). The earlier peach look is `thumb.py peach`, only when asked.
 
 ```
 python3 thumb.py frame 1 14.0 f.png       # clip 1 at 14.0 s
